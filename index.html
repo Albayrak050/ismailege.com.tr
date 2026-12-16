@@ -47,8 +47,15 @@
     .couture-bw-soft {
       filter: grayscale(100%) contrast(1.05) brightness(1.04);
     }
-    .couture-video-bw {
-      filter: grayscale(100%) contrast(1.16) brightness(0.9);
+    .couture-living-frame {
+      filter: grayscale(100%) contrast(1.18) brightness(0.95);
+      transition: opacity 0.14s linear;
+    }
+    .couture-living-frame::-webkit-media-controls,
+    .couture-living-frame::-webkit-media-controls-enclosure {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
     /* Arka Plan Dev Şeffaf Editoryal Tipografi */
@@ -138,7 +145,7 @@
 
       <!-- Masaüstü Menü -->
       <nav aria-label="Ana Menü" class="hidden lg:flex items-center gap-8 text-[11px] tracking-[0.2em] uppercase text-silver">
-        <a href="#kampanya-filmi" class="hairline-hover hover:text-pure transition-colors py-1 cursor-target">Kampanya Filmi</a>
+        <a href="#hareketli-kare" class="hairline-hover hover:text-pure transition-colors py-1 cursor-target">Hareketli Kare</a>
         <a href="#kampanya" class="hairline-hover hover:text-pure transition-colors py-1 cursor-target">Kampanya Yüzü</a>
         <a href="#donusum" class="hairline-hover hover:text-pure transition-colors py-1 cursor-target">Dönüşüm</a>
         <a href="#lookbook" class="hairline-hover hover:text-pure transition-colors py-1 cursor-target">Lookbook</a>
@@ -171,7 +178,7 @@
 
     <!-- Mobil Açılır Menü -->
     <div id="mobile-menu" class="hidden lg:hidden bg-void border-b border-pure/15 px-6 py-7 space-y-4">
-      <a href="#kampanya-filmi" class="mobile-link block py-2 text-xs tracking-[0.22em] uppercase text-silver hover:text-pure border-b border-pure/10">Kampanya Filmi</a>
+      <a href="#hareketli-kare" class="mobile-link block py-2 text-xs tracking-[0.22em] uppercase text-silver hover:text-pure border-b border-pure/10">Hareketli Kare</a>
       <a href="#kampanya" class="mobile-link block py-2 text-xs tracking-[0.22em] uppercase text-silver hover:text-pure border-b border-pure/10">Kampanya Yüzü</a>
       <a href="#donusum" class="mobile-link block py-2 text-xs tracking-[0.22em] uppercase text-silver hover:text-pure border-b border-pure/10">Öncesi &amp; Sonrası</a>
       <a href="#lookbook" class="mobile-link block py-2 text-xs tracking-[0.22em] uppercase text-silver hover:text-pure border-b border-pure/10">Lookbook</a>
@@ -250,10 +257,10 @@
                 VIP Randevu Talep Et
               </a>
               <a
-                href="#kampanya-filmi"
+                href="#hareketli-kare"
                 class="px-7 py-4 border border-pure/30 text-pure hover:border-pure transition-colors text-xs tracking-[0.22em] uppercase cursor-target"
               >
-                Kampanya Filmini İzle
+                Hareketli Kareyi Gör
               </a>
             </div>
           </div>
@@ -294,88 +301,61 @@
       </div>
     </section>
 
-    <!-- 2.5) SİNEMATİK SİYAH-BEYAZ KAMPANYA FİLMİ (EDITORIAL FILM SHOWCASE) -->
-    <section id="kampanya-filmi" class="py-20 sm:py-28 bg-obsidian text-pure border-b border-pure/15">
+    <!-- 2.5) DENETİMSİZ HAREKETLİ EDİTORYAL KARE (6 PARÇALIK KESİNTİSİZ SİYAH-BEYAZ DÖNGÜ) -->
+    <section id="hareketli-kare" class="py-24 sm:py-32 bg-obsidian text-pure border-b border-pure/15">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <!-- Üst Editoryal Film Künyesi -->
-        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div class="space-y-2.5">
+        <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Sol: Hareketli Siyah-Beyaz Kare (Kontrolsüz, Kesintisiz Döngü) -->
+          <div class="lg:col-span-7">
+            <div class="relative border border-pure/25 bg-void p-2.5 sm:p-4">
+              <div
+                aria-label="Siyah-beyaz hareketli editoryal kare"
+                class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-charcoal overflow-hidden select-none pointer-events-none"
+              >
+                <video
+                  id="living-video-a"
+                  autoplay
+                  muted
+                  playsinline
+                  preload="auto"
+                  disablePictureInPicture
+                  class="absolute inset-0 w-full h-full object-cover couture-living-frame opacity-100"
+                ></video>
+                <video
+                  id="living-video-b"
+                  autoplay
+                  muted
+                  playsinline
+                  preload="auto"
+                  disablePictureInPicture
+                  class="absolute inset-0 w-full h-full object-cover couture-living-frame opacity-0"
+                ></video>
+                <!-- Saf Monokrom Cam Doku & İnce Çerçeve -->
+                <div class="absolute inset-0 ring-1 ring-inset ring-pure/10"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-[10px] tracking-[0.24em] uppercase text-silver pt-3 px-1">
+                <span>TABLEAU VIVANT · NOIR &apos;26</span>
+                <span>UŞAK · HAUTE COIFFURE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ: Editoryal Not -->
+          <div class="lg:col-span-5 space-y-6">
             <p class="text-[11px] tracking-[0.28em] uppercase text-silver">
-              Film Noir · 2026 Kampanya Filmi
+              00 / Living Editorial Frame
             </p>
-            <h2 class="font-serif text-3xl sm:text-5xl font-normal text-pure">
-              Hareketin İçindeki <span class="italic">Monokrom Zarafet</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal leading-[1.08] text-pure">
+              Nefes Alan <span class="italic">Bir Fotoğraf</span>
             </h2>
-          </div>
-          <div class="flex items-center gap-4 text-[10px] tracking-[0.24em] uppercase text-silver">
-            <span>35MM MONOCHROME CUT</span>
-            <span class="text-pure/30">|</span>
-            <span>UŞAK STÜDYO</span>
-          </div>
-        </div>
-
-        <!-- Tam Genişlik Çerçeveli Sinematik Video Sahnesi -->
-        <div class="reveal-up relative border border-pure/25 bg-void p-2.5 sm:p-4">
-          <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] bg-charcoal overflow-hidden">
-            <video
-              id="campaign-video"
-              src="kampanya.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              class="w-full h-full object-cover couture-video-bw"
-            >
-              Tarayıcınız video etiketini desteklemiyor.
-            </video>
-
-            <!-- Sinematik İnce Vignette & Editoryal Çerçeve Overlay -->
-            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/80 via-transparent to-void/35"></div>
-
-            <!-- Sol Üst Film Damgası -->
-            <div class="pointer-events-none absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2.5 bg-void/75 backdrop-blur-sm border border-pure/20 px-3.5 py-1.5">
-              <span class="w-1.5 h-1.5 bg-pure rounded-full animate-pulse"></span>
-              <span class="text-[10px] tracking-[0.26em] uppercase text-pure">NOIR &amp; LUMIÈRE &apos;26</span>
+            <p class="text-sm sm:text-base text-silver font-light leading-relaxed">
+              Durağan bir dergi karesiyle sinemanın incelikli hareketi arasında kurulan bu monokrom sahnede; ışık geçişleri, saç dokusunun akışı ve duruşun asaleti kendi döngüsünde sessizce akar.
+            </p>
+            <div class="border-t border-pure/15 pt-5 flex items-center justify-between text-[11px] tracking-[0.2em] uppercase text-silver">
+              <span>Kreatif Direktör</span>
+              <span class="text-pure font-medium">İsmail Ege Turhan</span>
             </div>
-
-            <!-- Alt Film Altyazı & Kontrol Şeridi -->
-            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-end justify-between gap-4">
-              <div class="pointer-events-none">
-                <p class="font-serif italic text-lg sm:text-2xl text-pure">
-                  Işık, Gölge ve Saçın Doğal Akışı
-                </p>
-                <p class="text-[10px] tracking-[0.22em] uppercase text-silver mt-0.5">
-                  Kreatif Yönetim: İsmail Ege Turhan
-                </p>
-              </div>
-
-              <!-- Minimalist Siyah-Beyaz Video Kontrolleri -->
-              <div class="flex items-center gap-2 z-10">
-                <button
-                  id="video-play-btn"
-                  type="button"
-                  aria-label="Videoyu Duraklat veya Oynat"
-                  class="px-3.5 py-2 bg-void/85 hover:bg-pure hover:text-void border border-pure/30 text-[10px] tracking-[0.22em] uppercase text-pure transition-colors cursor-pointer cursor-target"
-                >
-                  Duraklat
-                </button>
-                <button
-                  id="video-mute-btn"
-                  type="button"
-                  aria-label="Video Sesini Aç veya Kapat"
-                  class="px-3.5 py-2 bg-void/85 hover:bg-pure hover:text-void border border-pure/30 text-[10px] tracking-[0.22em] uppercase text-pure transition-colors cursor-pointer cursor-target"
-                >
-                  Sesi Aç
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Alt Dergi Film Künyesi -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 px-1 text-[10px] tracking-[0.22em] uppercase text-silver">
-            <span>İsmail Ege Turhan · Haute Coiffure Kampanya Çekimi</span>
-            <span>Uşak Amiral Stüdyo</span>
           </div>
         </div>
       </div>
@@ -1150,8 +1130,8 @@
 
                 <div class="border-t border-pure/15 pt-4">
                   <span class="text-[10px] tracking-[0.22em] uppercase text-silver block mb-1">VIP Danışma &amp; WhatsApp Hattı</span>
-                  <a href="tel:+905527078609" class="text-pure font-medium hover:underline">
-                    +90 (552) 707 86 09
+                  <a href="tel:+902760000000" class="text-pure font-medium hover:underline">
+                    +90 (276) 000 00 00
                   </a>
                 </div>
 
@@ -1329,7 +1309,7 @@
         <p class="mt-1 text-[11px] tracking-[0.18em] uppercase">Haute Coiffure &amp; Kampanya Stüdyosu · Uşak</p>
       </div>
       <div class="flex flex-wrap justify-center gap-6 text-[11px] tracking-[0.2em] uppercase">
-        <a href="#kampanya-filmi" class="hover:text-pure transition-colors">Film</a>
+        <a href="#hareketli-kare" class="hover:text-pure transition-colors">Hareketli Kare</a>
         <a href="#kampanya" class="hover:text-pure transition-colors">Kampanya</a>
         <a href="#donusum" class="hover:text-pure transition-colors">Dönüşüm</a>
         <a href="#lookbook" class="hover:text-pure transition-colors">Lookbook</a>
@@ -1408,28 +1388,95 @@
         const yearSpan = document.getElementById('footer-year');
         if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
 
-        // Kampanya Videosu Oynat/Duraklat & Ses Kontrolleri
-        const campaignVideo = document.getElementById('campaign-video');
-        const videoPlayBtn = document.getElementById('video-play-btn');
-        const videoMuteBtn = document.getElementById('video-mute-btn');
+        // 0. 6 Parçalı Kesintisiz Hareketli Kare (Çifte Tamponlu / Denetimsiz Döngü)
+        const parts = [
+          'part1(split-video.com).mp4',
+          'part2(split-video.com).mp4',
+          'part3(split-video.com).mp4',
+          'part4(split-video.com).mp4',
+          'part5(split-video.com).mp4',
+          'part6(split-video.com).mp4'
+        ];
 
-        if (campaignVideo && videoPlayBtn) {
-          videoPlayBtn.addEventListener('click', function () {
-            if (campaignVideo.paused) {
-              campaignVideo.play();
-              videoPlayBtn.textContent = 'Duraklat';
-            } else {
-              campaignVideo.pause();
-              videoPlayBtn.textContent = 'Oynat';
+        const vidA = document.getElementById('living-video-a');
+        const vidB = document.getElementById('living-video-b');
+
+        if (vidA && vidB && parts.length > 0) {
+          let activeVid = vidA;
+          let standbyVid = vidB;
+          let currentIndex = 0;
+
+          [vidA, vidB].forEach(function (v) {
+            v.controls = false;
+            v.muted = true;
+            v.playsInline = true;
+            v.autoplay = true;
+            v.loop = false;
+            v.removeAttribute('controls');
+          });
+
+          function nextIndex(idx) {
+            return (idx + 1) % parts.length;
+          }
+
+          function safePlay(videoEl) {
+            if (!videoEl) return;
+            videoEl.muted = true;
+            const p = videoEl.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(function () {});
             }
-          });
-        }
+          }
 
-        if (campaignVideo && videoMuteBtn) {
-          videoMuteBtn.addEventListener('click', function () {
-            campaignVideo.muted = !campaignVideo.muted;
-            videoMuteBtn.textContent = campaignVideo.muted ? 'Sesi Aç' : 'Sesi Kapat';
-          });
+          function preloadInto(videoEl, idx) {
+            videoEl.src = encodeURI(parts[idx]);
+            videoEl.load();
+          }
+
+          function swapToStandby() {
+            const upcomingIdx = nextIndex(currentIndex);
+            standbyVid.currentTime = 0;
+            safePlay(standbyVid);
+
+            standbyVid.classList.remove('opacity-0');
+            standbyVid.classList.add('opacity-100');
+            activeVid.classList.remove('opacity-100');
+            activeVid.classList.add('opacity-0');
+
+            const prevActive = activeVid;
+            activeVid = standbyVid;
+            standbyVid = prevActive;
+            currentIndex = upcomingIdx;
+
+            preloadInto(standbyVid, nextIndex(currentIndex));
+          }
+
+          function handleEnded() {
+            swapToStandby();
+          }
+
+          vidA.addEventListener('ended', handleEnded);
+          vidB.addEventListener('ended', handleEnded);
+
+          // Başlat: part1 aktif oynasın, part2 arka planda hazır beklesin
+          activeVid.src = encodeURI(parts[0]);
+          activeVid.load();
+          safePlay(activeVid);
+
+          if (parts.length > 1) {
+            preloadInto(standbyVid, 1);
+          }
+
+          // Tarayıcı otomatik oynatmayı ilk etkileşimde tetiklerse sessizce başlat
+          document.addEventListener(
+            'pointerdown',
+            function () {
+              if (activeVid.paused) {
+                safePlay(activeVid);
+              }
+            },
+            { passive: true }
+          );
         }
 
         // 1. Özel Editoryal İmleç
@@ -1716,7 +1763,7 @@
               '• Tarih & Saat: ' + encodeURIComponent(date + ' / ' + time) +
               (notes ? '%0A• Not: ' + encodeURIComponent(notes) : '');
 
-            const whatsappUrl = 'https://wa.me/905527078609?text=' + whatsappText;
+            const whatsappUrl = 'https://wa.me/905000000000?text=' + whatsappText;
 
             if (confirmationCard) {
               confirmationCard.classList.remove('hidden');
